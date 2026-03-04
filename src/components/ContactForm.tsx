@@ -1,19 +1,46 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { Loader2 } from "lucide-react";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
     "idle"
   );
+  const [errorMessage, setErrorMessage] = useState("");
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("sending");
+    setErrorMessage("");
 
-    // Placeholder: replace with actual form submission (e.g., API route, Formspree, etc.)
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    setStatus("sent");
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const data = {
+      name: formData.get("name") as string,
+      email: formData.get("email") as string,
+      message: formData.get("message") as string,
+    };
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      if (!res.ok) {
+        const body = await res.json().catch(() => null);
+        throw new Error(body?.error || "Error al enviar el mensaje.");
+      }
+
+      setStatus("sent");
+    } catch (err) {
+      setStatus("error");
+      setErrorMessage(
+        err instanceof Error ? err.message : "Error al enviar el mensaje. Intentá de nuevo."
+      );
+    }
   }
 
   if (status === "sent") {
@@ -70,12 +97,22 @@ export default function ContactForm() {
           placeholder="Contame en qué puedo ayudarte..."
         />
       </div>
+      {status === "error" && (
+        <p className="text-red-600 text-sm">{errorMessage}</p>
+      )}
       <button
         type="submit"
         disabled={status === "sending"}
-        className="bg-rosa text-white px-8 py-3 rounded-full font-medium hover:bg-rosa-dark transition-colors disabled:opacity-50 w-full sm:w-auto"
+        className="bg-rosa text-white px-8 py-3 rounded-full font-medium hover:bg-rosa-dark transition-colors disabled:opacity-50 w-full sm:w-auto flex items-center justify-center gap-2"
       >
-        {status === "sending" ? "Enviando..." : "Enviar mensaje"}
+        {status === "sending" ? (
+          <>
+            <Loader2 className="w-4 h-4 animate-spin" />
+            Enviando...
+          </>
+        ) : (
+          "Enviar mensaje"
+        )}
       </button>
     </form>
   );

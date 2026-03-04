@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CONTACT } from "@/lib/constants";
 
 export default function Footer() {
   return (
@@ -26,6 +27,7 @@ export default function Footer() {
                 { href: "/blog", label: "Blog" },
                 { href: "/turnos", label: "Turnos" },
                 { href: "/contacto", label: "Contacto" },
+                { href: "/sitemap.xml", label: "Mapa del sitio" },
               ].map((link) => (
                 <li key={link.href}>
                   <Link
@@ -45,21 +47,21 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-texto-light">
               <li>
                 <a
-                  href="mailto:belenrivarola622@hotmail.com"
+                  href={`mailto:${CONTACT.email}`}
                   className="hover:text-rosa-dark transition-colors"
                 >
-                  belenrivarola622@hotmail.com
+                  {CONTACT.email}
                 </a>
               </li>
               <li>
                 <a
-                  href="tel:+5491100000000"
+                  href={CONTACT.phoneLink}
                   className="hover:text-rosa-dark transition-colors"
                 >
-                  +54 9 11 0000-0000
+                  {CONTACT.phone}
                 </a>
               </li>
-              <li>CABA, Buenos Aires, Argentina</li>
+              <li>{CONTACT.address}</li>
             </ul>
           </div>
         </div>

@@ -10,6 +10,7 @@ export interface BlogPost {
   title: string;
   description: string;
   date: string;
+  dateModified?: string;
   image?: string;
   tags?: string[];
   readingTime: string;
@@ -21,6 +22,7 @@ export interface BlogPostMeta {
   title: string;
   description: string;
   date: string;
+  dateModified?: string;
   image?: string;
   tags?: string[];
   readingTime: string;
@@ -43,6 +45,7 @@ export function getAllPosts(): BlogPostMeta[] {
       title: data.title ?? "",
       description: data.description ?? "",
       date: data.date ?? "",
+      dateModified: data.dateModified,
       image: data.image,
       tags: data.tags,
       readingTime: stats.text,
@@ -68,6 +71,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
     title: data.title ?? "",
     description: data.description ?? "",
     date: data.date ?? "",
+    dateModified: data.dateModified,
     image: data.image,
     tags: data.tags,
     readingTime: stats.text,
@@ -82,4 +86,24 @@ export function getAllSlugs(): string[] {
     .readdirSync(BLOG_DIR)
     .filter((f) => f.endsWith(".mdx"))
     .map((f) => f.replace(/\.mdx$/, ""));
+}
+
+export function getAllTags(): string[] {
+  const posts = getAllPosts();
+  const tagSet = new Set<string>();
+  for (const post of posts) {
+    if (post.tags) {
+      for (const tag of post.tags) {
+        tagSet.add(tag);
+      }
+    }
+  }
+  return Array.from(tagSet).sort();
+}
+
+export function getPostsByTag(tag: string): BlogPostMeta[] {
+  return getAllPosts().filter(
+    (post) =>
+      post.tags?.some((t) => t.toLowerCase() === tag.toLowerCase()) ?? false
+  );
 }

@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: "Blog",
   description:
     "Artículos sobre psicología, bienestar emocional, ansiedad, autoestima y más. Recursos para acompañarte en tu proceso.",
+  alternates: {
+    canonical: "/blog",
+  },
   openGraph: {
     title: "Blog | Belén Rivarola - Psicóloga",
     description:

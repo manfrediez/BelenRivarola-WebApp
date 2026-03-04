@@ -23,12 +23,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: post.title,
     description: post.description,
+    alternates: {
+      canonical: `/blog/${slug}`,
+    },
     openGraph: {
       title: `${post.title} | Belén Rivarola - Psicóloga`,
       description: post.description,
       type: "article",
       publishedTime: post.date,
+      ...(post.dateModified && { modifiedTime: post.dateModified }),
       authors: ["Belén Rivarola"],
+      tags: post.tags,
       ...(post.image && { images: [post.image] }),
     },
     twitter: {
@@ -54,6 +59,7 @@ export default async function BlogPostPage({ params }: Props) {
         title={post.title}
         description={post.description}
         date={post.date}
+        dateModified={post.dateModified}
         slug={post.slug}
         image={post.image}
       />
@@ -106,12 +112,13 @@ export default async function BlogPostPage({ params }: Props) {
           {post.tags && (
             <div className="flex flex-wrap gap-2 mt-4">
               {post.tags.map((tag) => (
-                <span
+                <Link
                   key={tag}
-                  className="bg-verde/10 text-verde-dark text-xs px-2 py-1 rounded-full"
+                  href={`/blog/tags/${tag.toLowerCase()}`}
+                  className="bg-verde/10 text-verde-dark text-xs px-2 py-1 rounded-full hover:bg-verde/20 transition-colors"
                 >
                   {tag}
-                </span>
+                </Link>
               ))}
             </div>
           )}

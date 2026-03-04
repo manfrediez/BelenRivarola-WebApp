@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "Turnos",
   description:
     "Reservá tu turno online con la psicóloga Belén Rivarola. Primera consulta para conocernos y evaluar cómo puedo ayudarte.",
+  alternates: {
+    canonical: "/turnos",
+  },
   openGraph: {
     title: "Turnos | Belén Rivarola - Psicóloga",
     description: "Reservá tu turno online de manera simple y rápida.",

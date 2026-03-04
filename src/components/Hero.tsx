@@ -5,16 +5,19 @@ export default function Hero() {
     <section className="relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 py-20 md:py-32">
         <div className="max-w-2xl">
-          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-texto leading-tight mb-6">
+          <span className="animate-fade-in-up inline-block bg-verde/15 text-verde-dark text-sm font-medium px-4 py-1.5 rounded-full mb-6">
+            Presencial y Online
+          </span>
+          <h1 className="animate-fade-in-up font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-texto leading-tight mb-6">
             Tu bienestar emocional{" "}
             <span className="text-rosa">es prioridad</span>
           </h1>
-          <p className="text-texto-light text-lg md:text-xl leading-relaxed mb-8">
+          <p className="animate-fade-in-up-delay text-texto-light text-lg md:text-xl leading-relaxed mb-8">
             Soy la Lic. Belén Rivarola, psicóloga integrativa. Ofrezco un
             espacio seguro y profesional para tu desarrollo personal y bienestar
             emocional. Modalidad presencial y online.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4">
+          <div className="animate-fade-in-up-delay-2 flex flex-col sm:flex-row gap-4">
             <Link
               href="/turnos"
               className="bg-rosa text-white px-8 py-3 rounded-full text-center font-medium hover:bg-rosa-dark transition-colors shadow-lg shadow-rosa/25"

@@ -1,7 +1,9 @@
+import type { ReactNode } from "react";
+
 interface ServiceCardProps {
   title: string;
   description: string;
-  icon: string;
+  icon: ReactNode;
   color: "rosa" | "verde" | "lavanda";
 }
 

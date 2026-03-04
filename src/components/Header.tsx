@@ -44,7 +44,7 @@ export default function Header() {
         <button
           className="md:hidden p-2"
           onClick={() => setIsOpen(!isOpen)}
-          aria-label="Abrir menú"
+          aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
         >
           <svg
             className="w-6 h-6 text-texto"
@@ -71,9 +71,13 @@ export default function Header() {
         </button>
       </nav>
 
-      {/* Mobile menu */}
-      {isOpen && (
-        <div className="md:hidden bg-white border-t border-rosa/20 px-4 py-4 space-y-3">
+      {/* Mobile menu with slide animation */}
+      <div
+        className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${
+          isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+        }`}
+      >
+        <div className="bg-white border-t border-rosa/20 px-4 py-4 space-y-3">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -92,7 +96,7 @@ export default function Header() {
             Reservá tu turno
           </Link>
         </div>
-      )}
+      </div>
     </header>
   );
 }

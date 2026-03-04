@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BreadcrumbSchema } from "@/components/SEO";
+import { BreadcrumbSchema, PsychologistSchema } from "@/components/SEO";
+import ScrollReveal from "@/components/ScrollReveal";
 
 export const metadata: Metadata = {
   title: "Sobre Mí",
   description:
     "Conocé a la Lic. Belén Rivarola, psicóloga integrativa. Enfoque personalizado, visión holística y herramientas prácticas para tu bienestar.",
+  alternates: {
+    canonical: "/sobre-mi",
+  },
   openGraph: {
     title: "Sobre Mí | Lic. Belén Rivarola - Psicología Integrativa",
     description:
@@ -16,6 +20,7 @@ export const metadata: Metadata = {
 export default function SobreMiPage() {
   return (
     <>
+      <PsychologistSchema />
       <BreadcrumbSchema
         items={[
           { name: "Inicio", url: "/" },
@@ -38,70 +43,76 @@ export default function SobreMiPage() {
 
           {/* Bio */}
           <div className="md:col-span-2 space-y-6">
-            <div>
-              <h2 className="font-serif text-2xl font-bold text-texto mb-3">
-                Hola, soy Belén
-              </h2>
-              <p className="text-texto-light leading-relaxed">
-                Soy Licenciada en Psicología con especialización en Psicología
-                Integrativa. Mi objetivo es brindarte un espacio seguro y
-                profesional donde puedas trabajar en tu bienestar emocional y
-                desarrollo personal, con un abordaje que considera todos los
-                aspectos de tu vida: emocional, mental, físico y social.
-              </p>
-            </div>
+            <ScrollReveal>
+              <div>
+                <h2 className="font-serif text-2xl font-bold text-texto mb-3">
+                  Hola, soy Belén
+                </h2>
+                <p className="text-texto-light leading-relaxed">
+                  Soy Licenciada en Psicología con especialización en Psicología
+                  Integrativa. Mi objetivo es brindarte un espacio seguro y
+                  profesional donde puedas trabajar en tu bienestar emocional y
+                  desarrollo personal, con un abordaje que considera todos los
+                  aspectos de tu vida: emocional, mental, físico y social.
+                </p>
+              </div>
+            </ScrollReveal>
 
-            <div>
-              <h2 className="font-serif text-2xl font-bold text-texto mb-3">
-                ¿Por qué Psicología Integrativa?
-              </h2>
-              <div className="space-y-4">
-                <div className="bg-rosa/5 border border-rosa/20 rounded-xl p-4">
-                  <h3 className="font-semibold text-texto mb-1">Enfoque Personalizado</h3>
-                  <p className="text-texto-light text-sm leading-relaxed">
-                    Adapto el tratamiento a tus necesidades específicas, combinando
-                    diferentes técnicas terapéuticas para encontrar lo que mejor
-                    funcione para vos.
-                  </p>
-                </div>
-                <div className="bg-verde/5 border border-verde/20 rounded-xl p-4">
-                  <h3 className="font-semibold text-texto mb-1">Visión Holística</h3>
-                  <p className="text-texto-light text-sm leading-relaxed">
-                    Un abordaje que considera todos los aspectos de tu vida:
-                    emocional, mental, físico y social, para un bienestar integral.
-                  </p>
-                </div>
-                <div className="bg-lavanda/5 border border-lavanda/20 rounded-xl p-4">
-                  <h3 className="font-semibold text-texto mb-1">Herramientas Prácticas</h3>
-                  <p className="text-texto-light text-sm leading-relaxed">
-                    Desarrollo de recursos y estrategias concretas para que puedas
-                    gestionar mejor tu bienestar emocional en el día a día.
-                  </p>
+            <ScrollReveal>
+              <div>
+                <h2 className="font-serif text-2xl font-bold text-texto mb-3">
+                  ¿Por qué Psicología Integrativa?
+                </h2>
+                <div className="space-y-4">
+                  <div className="bg-rosa/5 border border-rosa/20 rounded-xl p-4">
+                    <h3 className="font-semibold text-texto mb-1">Enfoque Personalizado</h3>
+                    <p className="text-texto-light text-sm leading-relaxed">
+                      Adapto el tratamiento a tus necesidades específicas, combinando
+                      diferentes técnicas terapéuticas para encontrar lo que mejor
+                      funcione para vos.
+                    </p>
+                  </div>
+                  <div className="bg-verde/5 border border-verde/20 rounded-xl p-4">
+                    <h3 className="font-semibold text-texto mb-1">Visión Holística</h3>
+                    <p className="text-texto-light text-sm leading-relaxed">
+                      Un abordaje que considera todos los aspectos de tu vida:
+                      emocional, mental, físico y social, para un bienestar integral.
+                    </p>
+                  </div>
+                  <div className="bg-lavanda/5 border border-lavanda/20 rounded-xl p-4">
+                    <h3 className="font-semibold text-texto mb-1">Herramientas Prácticas</h3>
+                    <p className="text-texto-light text-sm leading-relaxed">
+                      Desarrollo de recursos y estrategias concretas para que puedas
+                      gestionar mejor tu bienestar emocional en el día a día.
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
 
-            <div>
-              <h2 className="font-serif text-2xl font-bold text-texto mb-3">
-                Modalidades de atención
-              </h2>
-              <ul className="space-y-3 text-texto-light">
-                <li className="flex items-start gap-3">
-                  <span className="text-rosa mt-1">●</span>
-                  <span>
-                    <strong>Presencial:</strong> Consultas en consultorio, en un
-                    ambiente profesional y acogedor.
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-verde mt-1">●</span>
-                  <span>
-                    <strong>Online:</strong> Sesiones virtuales por videollamada,
-                    con la misma calidad de atención y flexibilidad horaria.
-                  </span>
-                </li>
-              </ul>
-            </div>
+            <ScrollReveal>
+              <div>
+                <h2 className="font-serif text-2xl font-bold text-texto mb-3">
+                  Modalidades de atención
+                </h2>
+                <ul className="space-y-3 text-texto-light">
+                  <li className="flex items-start gap-3">
+                    <span className="text-rosa mt-1">●</span>
+                    <span>
+                      <strong>Presencial:</strong> Consultas en consultorio, en un
+                      ambiente profesional y acogedor.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-verde mt-1">●</span>
+                    <span>
+                      <strong>Online:</strong> Sesiones virtuales por videollamada,
+                      con la misma calidad de atención y flexibilidad horaria.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </ScrollReveal>
 
             <div className="pt-4">
               <Link

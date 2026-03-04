@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Brain, Heart, Users, Building2, Monitor } from "lucide-react";
 import { BreadcrumbSchema } from "@/components/SEO";
+import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
   title: "Servicios",
   description:
     "Servicios de psicología integrativa: terapia individual, terapia de pareja y orientación familiar. Modalidad presencial y online. Lic. Belén Rivarola.",
+  alternates: {
+    canonical: "/servicios",
+  },
   openGraph: {
     title: "Servicios | Lic. Belén Rivarola - Psicología Integrativa",
     description:
@@ -13,11 +18,17 @@ export const metadata: Metadata = {
   },
 };
 
-const servicios = [
+const servicios: {
+  title: string;
+  icon: ReactNode;
+  color: "rosa" | "verde" | "lavanda";
+  description: string;
+  details: string[];
+}[] = [
   {
     title: "Terapia Individual",
-    icon: "🧠",
-    color: "rosa" as const,
+    icon: <Brain className="w-8 h-8" />,
+    color: "rosa",
     description:
       "Sesiones personalizadas para abordar tus necesidades específicas, combinando diferentes técnicas terapéuticas desde un enfoque integrativo.",
     details: [
@@ -29,8 +40,8 @@ const servicios = [
   },
   {
     title: "Terapia de Pareja",
-    icon: "💕",
-    color: "verde" as const,
+    icon: <Heart className="w-8 h-8" />,
+    color: "verde",
     description:
       "Acompañamiento para que ambos puedan expresarse, mejorar la comunicación y fortalecer su vínculo afectivo.",
     details: [
@@ -42,8 +53,8 @@ const servicios = [
   },
   {
     title: "Orientación Familiar",
-    icon: "👨‍👩‍👧",
-    color: "lavanda" as const,
+    icon: <Users className="w-8 h-8" />,
+    color: "lavanda",
     description:
       "Apoyo para familias en diferentes etapas y situaciones, trabajando en la dinámica familiar desde una mirada integradora.",
     details: [
@@ -71,6 +82,12 @@ const colorDot = {
   rosa: "text-rosa",
   verde: "text-verde",
   lavanda: "text-lavanda",
+};
+
+const colorIconBg = {
+  rosa: "bg-rosa/15 text-rosa-dark",
+  verde: "bg-verde/15 text-verde-dark",
+  lavanda: "bg-lavanda/15 text-lavanda-dark",
 };
 
 export default function ServiciosPage() {
@@ -101,7 +118,9 @@ export default function ServiciosPage() {
               className={`${colorBg[servicio.color]} ${colorBorder[servicio.color]} border rounded-2xl p-8`}
             >
               <div className="flex items-center gap-4 mb-4">
-                <span className="text-3xl">{servicio.icon}</span>
+                <div className={`${colorIconBg[servicio.color]} w-12 h-12 rounded-xl flex items-center justify-center`}>
+                  {servicio.icon}
+                </div>
                 <h2 className="font-serif text-2xl font-bold text-texto">
                   {servicio.title}
                 </h2>
@@ -130,7 +149,9 @@ export default function ServiciosPage() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-rosa/5 border border-rosa/20 rounded-2xl p-8 text-center">
-              <span className="text-4xl mb-4 block">🏢</span>
+              <div className="bg-rosa/15 text-rosa-dark w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <Building2 className="w-7 h-7" />
+              </div>
               <h3 className="font-serif text-xl font-bold text-texto mb-2">Presencial</h3>
               <p className="text-texto-light text-sm leading-relaxed">
                 Consultas en consultorio, en un ambiente profesional y acogedor.
@@ -138,7 +159,9 @@ export default function ServiciosPage() {
               </p>
             </div>
             <div className="bg-verde/5 border border-verde/20 rounded-2xl p-8 text-center">
-              <span className="text-4xl mb-4 block">💻</span>
+              <div className="bg-verde/15 text-verde-dark w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <Monitor className="w-7 h-7" />
+              </div>
               <h3 className="font-serif text-xl font-bold text-texto mb-2">Online</h3>
               <p className="text-texto-light text-sm leading-relaxed">
                 Sesiones virtuales por videollamada con flexibilidad horaria,

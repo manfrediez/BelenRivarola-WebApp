@@ -3,7 +3,9 @@ import { DM_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { SchemaMarkup } from "@/components/SEO";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import { SchemaMarkup, FAQSchema, ReviewSchema, WebSiteSchema } from "@/components/SEO";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -27,16 +29,33 @@ export const metadata: Metadata = {
     "Lic. Belén Rivarola - Psicología Integrativa. Terapia individual, de pareja y orientación familiar. Acompañamiento terapéutico personalizado para tu bienestar emocional. Modalidad presencial y online.",
   keywords: [
     "psicóloga",
+    "psicóloga Buenos Aires",
+    "psicóloga CABA",
+    "psicóloga online Argentina",
+    "psicóloga integrativa",
     "psicología integrativa",
     "terapia",
     "terapia individual",
     "terapia de pareja",
+    "terapia de pareja Buenos Aires",
+    "terapia online Argentina",
     "orientación familiar",
     "terapia online",
     "salud mental",
     "bienestar emocional",
     "Belén Rivarola",
   ],
+  alternates: {
+    canonical: "/",
+  },
+  icons: {
+    icon: [
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
+  manifest: "/manifest.json",
   openGraph: {
     type: "website",
     locale: "es_AR",
@@ -66,20 +85,27 @@ export const metadata: Metadata = {
   },
 };
 
+const gaId = process.env.NEXT_PUBLIC_GA_ID;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
+    <html lang="es-AR">
       <body
         className={`${dmSans.variable} ${playfair.variable} antialiased`}
       >
         <SchemaMarkup />
+        <FAQSchema />
+        <ReviewSchema />
+        <WebSiteSchema />
         <Header />
         <main className="min-h-screen">{children}</main>
         <Footer />
+        <WhatsAppButton />
+        {gaId && <GoogleAnalytics gaId={gaId} />}
       </body>
     </html>
   );
