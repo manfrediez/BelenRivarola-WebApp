@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #FFF9F5;
+  --color-cream-dark: #FFF0E6;
+  --color-rosa: #E8A0BF;
+  --color-rosa-dark: #D47BA3;
+  --color-verde: #A8D8B9;
+  --color-verde-dark: #8CC4A0;
+  --color-lavanda: #C3B1E1;
+  --color-lavanda-dark: #A994D0;
+  --color-texto: #3D3D3D;
+  --color-texto-light: #6B6B6B;
+  --font-sans: var(--font-dm-sans);
+  --font-serif: var(--font-playfair);
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-texto);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.prose h1, .prose h2, .prose h3, .prose h4 {
+  font-family: var(--font-serif), Georgia, serif;
+  color: var(--color-texto);
+}
+
+.prose {
+  --tw-prose-body: var(--color-texto);
+  --tw-prose-headings: var(--color-texto);
+  --tw-prose-links: var(--color-rosa-dark);
+}
+
+.prose a {
+  color: var(--color-rosa-dark);
+  text-decoration: underline;
+}
+
+.prose a:hover {
+  color: var(--color-rosa);
+}
